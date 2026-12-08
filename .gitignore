@@ -4,3 +4,4 @@ dist
 *.log
 api-client/
 pr_docs
+tsconfig.build.tsbuildinfo
