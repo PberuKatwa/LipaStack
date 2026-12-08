@@ -3,3 +3,5 @@ node_modules
 dist
 *.log
 api-client/
+pr_docs
+tsconfig.build.tsbuildinfo
