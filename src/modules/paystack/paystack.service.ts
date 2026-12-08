@@ -6,7 +6,7 @@ import {
   PAYSTACK_CHARGE_SUCCESS_EVENT,
   paystackChargeSuccessWebhookDataSchema,
   paystackWebhookEventSchema,
-  type PaystackChargeRequest
+  type PaystackChargeRequest,
 } from './types/paystack-client.types';
 import {
   BasePaymentVerification,
@@ -88,18 +88,20 @@ export class PaystackService {
     rawBody: Buffer | undefined,
     signatureHeader: string | undefined,
   ): Promise<BasePaymentVerification> {
-
     if (rawBody === undefined) throw new PaystackError('Missing raw request body', 400);
-    if (signatureHeader === undefined) throw new PaystackWebhookError('Paystack Signature Header is missing ', 401);
-    if (!this.isValidSignature(rawBody, signatureHeader)) throw new PaystackWebhookError('Paystack signature is invalid', 401);
+    if (signatureHeader === undefined)
+      throw new PaystackWebhookError('Paystack Signature Header is missing ', 401);
+    if (!this.isValidSignature(rawBody, signatureHeader))
+      throw new PaystackWebhookError('Paystack signature is invalid', 401);
 
     const event = parseWithSchema(
       paystackWebhookEventSchema,
       JSON.parse(rawBody.toString('utf-8')),
-      'Paystack webhook event'
+      'Paystack webhook event',
     );
 
-    if (event.event !== PAYSTACK_CHARGE_SUCCESS_EVENT) throw new PaystackWebhookError('Received unhandled Paystack webhook event', 400)
+    if (event.event !== PAYSTACK_CHARGE_SUCCESS_EVENT)
+      throw new PaystackWebhookError('Received unhandled Paystack webhook event', 400);
 
     const chargeData = parseWithSchema(
       paystackChargeSuccessWebhookDataSchema,
